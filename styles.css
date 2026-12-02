@@ -207,3 +207,22 @@ h1 em { color: #c9b8ef; font-family: Georgia, 'Times New Roman', serif; font-wei
 }
 .storage-warning { margin: 16px 0 0; padding: 12px 14px; border: 1px solid #987d5a; border-radius: 8px; background: #322a22; color: #f5dcc1; font-size: 12px; }
 .storage-warning[hidden] { display: none; }
+/* Utilities and portable-data dialog, added in the Sound & Safekeeping release. */
+.top-actions { gap: 10px; }
+.top-divider { margin: 0 3px; }
+.utility-button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 34px; padding: 6px 9px; border: 1px solid rgba(220, 213, 255, .12); border-radius: 8px; background: rgba(23,23,37,.8); color: #c7c1d6; font-size: 10px; font-weight: 650; white-space: nowrap; }
+.utility-button:hover, .utility-button[aria-pressed="true"] { color: #eee8ff; border-color: rgba(199, 180, 246, .5); background: rgba(89,75,123,.28); }
+.utility-icon { color: #c6b6eb; font-size: 14px; line-height: 1; }
+.backup-dialog { width: min(480px, calc(100% - 36px)); max-height: min(90vh, 650px); padding: 26px; border: 1px solid rgba(213,200,248,.24); border-radius: 15px; background: #171625; color: #eeeaf7; box-shadow: 0 20px 100px rgba(0,0,0,.55); }
+.backup-dialog::backdrop { background: rgba(5,5,14,.78); backdrop-filter: blur(5px); }
+.dialog-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.dialog-close { display: grid; place-items: center; border: 1px solid var(--border); border-radius: 7px; background: rgba(255,255,255,.03); color: #ccc3dc; width: 34px; height: 34px; font-size: 22px; line-height: 1; }
+.backup-dialog h2 { margin: 23px 0 9px; font-size: 24px; letter-spacing: -.035em; }
+.backup-dialog p { margin: 0; color: #aaa4b9; font-size: 13px; }
+.backup-dialog .backup-warning { margin-top: 17px; padding: 12px 13px; border: 1px solid rgba(197,182,242,.13); border-radius: 7px; background: rgba(199,185,242,.05); color: #c7c0d2; font-size: 11px; }
+.dialog-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 20px; }
+.secondary-button { min-height: 44px; padding: 11px 16px; border: 1px solid rgba(221,211,255,.24); border-radius: 8px; background: transparent; color: #e2dbee; font-weight: 700; font-size: 12px; }
+.secondary-button:hover { background: rgba(199,185,242,.1); }
+.backup-dialog .backup-message:not(:empty) { margin-top: 16px; color: #b8e8d6; }
+@media (max-width: 750px) { .utility-label { display: none; } .utility-button { min-width: 34px; } }
+@media (max-width: 370px) { .top-actions { gap: 5px; } .brand-copy strong { font-size: 10px; } .brand-copy small { font-size: 7px; } }

@@ -26,6 +26,9 @@ Orbit Garden is a small, open-source focus companion. Choose a session length, p
 - **Deadline-based focus and break timers.** Pause, resume, reset, and choose a preset or any duration from 1 to 120 minutes. The timer uses a deadline rather than counting interval callbacks, so switching tabs does not slow it down.
 - **A place for intentions.** Add, complete, delete, and clear tasks. Task text is rendered as text, not HTML.
 - **Progress without pressure.** See today's focus minutes, total sessions, your current daily streak, and a seven-day chart. Each completed focus session adds a star; the map displays up to 32.
+- **Optional ambient sound.** A soft drone is synthesized on your device using Web Audio. It starts only when you turn it on.
+- **Your data, your choice.** Export and restore a portable JSON backup; restoring replaces current data and resets the timer. Backup files are not encrypted.
+- **Offline-ready.** After the app shell has been cached on an initial online visit, supported browsers can reopen it without a network connection. Install-to-home-screen support depends on the browser.
 - **English and Russian.** The interface follows the browser's language on first visit and can be switched at any time.
 - **Local by design.** Tasks and session history stay in your browser's local storage. No account, API key, third-party JavaScript, or installation is needed.
 - **Responsive and keyboard-friendly.** Built for desktop and mobile, with visible focus states and reduced-motion support.
@@ -51,7 +54,8 @@ npm run check  # JavaScript syntax checks
 
 - A running timer stores its end timestamp. If the tab is sleeping, the display catches up when it wakes; if you close the browser, a finished session is recorded **when you next open the app**. It does not send notifications while closed.
 - Progress is grouped by the device's local calendar day. A streak remains active if there was a focus session today or yesterday.
-- Data is stored per browser and device. Clearing site data or using private browsing can remove it; there is no cloud sync. Local storage is not encrypted, so do not put secrets in your intentions.
+- Data is stored per browser and device. Clearing site data or using private browsing can remove it; there is no cloud sync. Local storage and exported backup files are not encrypted, so do not put secrets in your intentions. Use the **Your data** button to download or restore a backup.
+- The service worker caches the static application shell, not your tasks or backup files. Offline support requires a compatible browser and a completed first online load.
 - The application does not send your tasks or session history to a server. Static hosting and normal browser requests are subject to the host's own policies; local storage is accessible to someone with access to your browser profile.
 
 ## Orbit Garden Studio: a role map ✦
@@ -78,6 +82,10 @@ styles.css          Responsive visual system
 src/core.js         Timer, task and statistics logic
 src/i18n.js         English / Russian translations
 src/app.js          Browser interaction and local persistence
+src/backup.js       Validated JSON backup and restore
+src/ambient.js      Optional browser-synthesized sound
+sw.js               Static offline cache
+manifest.webmanifest Installable-app metadata
 assets/             Original project artwork and icon
 tests/              Node.js built-in tests
 .github/workflows/  CI and GitHub Pages deployment
@@ -87,9 +95,11 @@ The celestial illustration was generated for this project with AI; the interface
 
 ## Roadmap
 
-- [ ] Optional ambient sound generated in the browser
-- [ ] Portable local-data backup and restore
-- [ ] Offline support after an initial visit
+- [x] Optional ambient sound generated in the browser
+- [x] Portable local-data backup and restore
+- [x] Offline support after an initial visit
+- [ ] Optional in-page session notifications
+- [ ] More ways to visualize long-term progress
 
 Have an idea? [Open an issue](https://github.com/NatePoint/orbit-garden/issues/new/choose). Contributions are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md).
 

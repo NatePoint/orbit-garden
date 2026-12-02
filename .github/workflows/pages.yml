@@ -18,7 +18,8 @@ jobs:
       - name: Prepare static site
         run: |
           mkdir -p _site
-          cp index.html styles.css _site/
+          cp index.html styles.css sw.js manifest.webmanifest sitemap.xml _site/
+          sed -i "s/^const CACHE = .*/const CACHE = 'orbit-garden-${GITHUB_SHA}';/" _site/sw.js
           cp -R src assets _site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

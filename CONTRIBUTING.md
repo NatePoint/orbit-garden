@@ -12,3 +12,5 @@ Thanks for making a little space for Orbit Garden! Bug reports, accessibility im
 Please keep the app dependency-light, avoid adding tracking, use semantic HTML, respect keyboard and reduced-motion users, and never include personal data or secrets in issues, screenshots, or commits. The development server binds to all interfaces by default; use `HOST=127.0.0.1 npm start` if you only want local access.
 
 Be kind and constructive. For security concerns, follow [SECURITY.md](SECURITY.md) instead of opening a public issue.
+
+For offline changes, update the cache version in `sw.js` when manually deploying a new release. The GitHub Pages workflow automatically stamps its deployed worker with the commit SHA. Test both online and offline after the first cached visit.

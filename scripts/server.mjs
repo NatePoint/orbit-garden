@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const port = Number(process.env.PORT || 4173);
 const host = process.env.HOST || '0.0.0.0';
-const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.json': 'application/json' };
+const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.xml': 'application/xml; charset=utf-8', '.json': 'application/json', '.webmanifest': 'application/manifest+json' };
 
 http.createServer(async (req, res) => {
   if (!['GET', 'HEAD'].includes(req.method)) { res.writeHead(405).end('Method not allowed'); return; }
@@ -14,7 +14,7 @@ http.createServer(async (req, res) => {
   try { pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname); }
   catch { res.writeHead(400).end('Bad request'); return; }
   if (pathname === '/') pathname = '/index.html';
-  const allowed = pathname === '/index.html' || pathname === '/styles.css' || pathname.startsWith('/src/') || pathname.startsWith('/assets/');
+  const allowed = pathname === '/index.html' || pathname === '/styles.css' || pathname === '/sw.js' || pathname === '/manifest.webmanifest' || pathname === '/sitemap.xml' || pathname.startsWith('/src/') || pathname.startsWith('/assets/');
   const file = path.resolve(root, `.${pathname}`);
   if (!allowed || !file.startsWith(`${root}${path.sep}`) || pathname.split('/').some((part) => part.startsWith('.'))) {
     res.writeHead(404).end('Not found'); return;

@@ -8,11 +8,15 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Orbit Garden — make space for what matters">
   <meta property="og:description" content="A quieter way to focus, one orbit at a time.">
-  <meta property="og:image" content="https://natepoint.github.io/orbit-garden/assets/orbit-garden.webp">
+  <meta property="og:image" content="https://natepoint.github.io/orbit-garden/assets/social-card.jpg">
+  <meta property="og:image:alt" content="Orbit Garden: make space for what matters">
   <meta property="og:url" content="https://natepoint.github.io/orbit-garden/">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://natepoint.github.io/orbit-garden/assets/social-card.jpg">
+  <link rel="canonical" href="https://natepoint.github.io/orbit-garden/">
   <title>Orbit Garden — Make space for what matters</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="src/app.js"></script>
 </head>
@@ -35,6 +39,8 @@
       <div class="top-actions">
         <span class="private-indicator"><span></span><span data-i18n="private">JUST FOR YOU</span></span>
         <span class="top-divider" aria-hidden="true"></span>
+        <button class="utility-button" id="sound-toggle" type="button" aria-pressed="false" aria-label="Turn ambient sound on"><span class="utility-icon" aria-hidden="true">♫</span><span class="utility-label" id="sound-label">Sound off</span></button>
+        <button class="utility-button" id="backup-open" type="button" data-i18n-aria="yourData" aria-label="Your data"><span class="utility-icon" aria-hidden="true">⇩</span><span class="utility-label" data-i18n="yourData">Your data</span></button>
         <button class="language-button" id="language-button" type="button" aria-label="Switch to Russian" title="Switch to Russian">RU</button>
       </div>
     </header>
@@ -119,8 +125,17 @@
         </section>
       </div>
     </main>
-    <footer class="site-footer"><span class="footer-brand">✦ &nbsp; ORBIT GARDEN <span>—</span> <span data-i18n="footerLine">A LITTLE SPACE TO DO BIG THINGS</span></span><span class="footer-right"><span data-i18n="footerPrivacy">NO ACCOUNTS. NO TRACKING. JUST YOU.</span><a href="https://github.com/NatePoint/orbit-garden" target="_blank" rel="noopener noreferrer" data-i18n="source">SOURCE CODE</a><span>V1.0</span></span></footer>
+    <footer class="site-footer"><span class="footer-brand">✦ &nbsp; ORBIT GARDEN <span>—</span> <span data-i18n="footerLine">A LITTLE SPACE TO DO BIG THINGS</span></span><span class="footer-right"><span data-i18n="footerPrivacy">NO ACCOUNTS. NO TRACKING. JUST YOU.</span><a href="https://github.com/NatePoint/orbit-garden" target="_blank" rel="noopener noreferrer" data-i18n="source">SOURCE CODE</a><span>V1.1</span></span></footer>
   </div>
+  <dialog class="backup-dialog" id="backup-dialog" aria-labelledby="backup-title">
+    <div class="dialog-top"><span class="section-label">✦ &nbsp; ORBIT GARDEN</span><button class="dialog-close" id="backup-close" type="button" data-i18n-aria="close" aria-label="Close">×</button></div>
+    <h2 id="backup-title" data-i18n="backupTitle">Your data, your universe.</h2>
+    <p data-i18n="backupDescription">Save a portable copy of your intentions and progress, or restore one here.</p>
+    <p class="backup-warning" data-i18n="backupWarning">Backups are plain-text files. Restoring replaces your current data and resets the timer.</p>
+    <div class="dialog-actions"><button class="primary-button" id="backup-download" type="button" data-i18n="downloadBackup">Download backup</button><button class="secondary-button" id="backup-restore" type="button" data-i18n="restoreBackup">Restore backup</button></div>
+    <input type="file" id="backup-file" accept="application/json,.json" hidden>
+    <p class="backup-message" id="backup-message" role="status"></p>
+  </dialog>
   <div class="sr-only" id="announcement" role="status" aria-live="polite"></div>
 </body>
 </html>

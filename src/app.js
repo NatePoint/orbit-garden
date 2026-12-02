@@ -1,10 +1,15 @@
 import { STORAGE_KEY, createInitialState, normalizeState, createTimer, formatTime, remainingSeconds, startTimer, pauseTimer, resetTimer, finishIfDue, addTask, toggleTask, removeTask, summarizeSessions, dayKey } from './core.js';
 import { translate } from './i18n.js';
+import { createBackup, parseBackup, MAX_BACKUP_SIZE } from './backup.js';
+import { AmbientSound } from './ambient.js';
 
 const $ = (selector) => document.querySelector(selector);
 const preferredLanguage = navigator.language?.toLowerCase().startsWith('ru') ? 'ru' : 'en';
 let state = createInitialState(preferredLanguage);
 let canStore = true;
+let soundEnabled = false;
+let soundBusy = false;
+const sound = new AmbientSound();
 try {
   const stored = localStorage.getItem(STORAGE_KEY);
   if (stored) state = normalizeState(JSON.parse(stored), preferredLanguage);
@@ -37,6 +42,14 @@ function applyLanguage() {
   $('#reset-button').title = t('reset');
   $('#current-date').textContent = new Intl.DateTimeFormat(state.settings.language === 'ru' ? 'ru-RU' : 'en-US', { month: 'long', day: 'numeric', weekday: 'short' }).format(new Date());
   $('#storage-warning').hidden = canStore;
+  renderSound();
+}
+
+function renderSound() {
+  $('#sound-label').textContent = t(soundEnabled ? 'soundOn' : 'soundOff');
+  $('#sound-toggle').setAttribute('aria-pressed', String(soundEnabled));
+  $('#sound-toggle').setAttribute('aria-label', t(soundEnabled ? 'soundDisable' : 'soundEnable'));
+  $('#sound-toggle').title = t(soundEnabled ? 'soundDisable' : 'soundEnable');
 }
 
 function renderPresets() {
@@ -255,6 +268,59 @@ $('#language-button').addEventListener('click', () => {
   persist();
   renderAll();
 });
+$('#sound-toggle').addEventListener('click', async () => {
+  if (soundBusy) return;
+  soundBusy = true;
+  try {
+    if (soundEnabled) sound.stop();
+    else await sound.start();
+    soundEnabled = !soundEnabled;
+    renderSound();
+  } catch {
+    alert(t('soundUnavailable'));
+  } finally { soundBusy = false; }
+});
+window.addEventListener('pagehide', () => { sound.stop(); soundEnabled = false; });
+window.addEventListener('pageshow', renderSound);
+
+const backupDialog = $('#backup-dialog');
+$('#backup-open').addEventListener('click', () => {
+  $('#backup-message').textContent = '';
+  if (typeof backupDialog.showModal === 'function') backupDialog.showModal();
+  else backupDialog.setAttribute('open', '');
+});
+$('#backup-close').addEventListener('click', () => {
+  if (typeof backupDialog.close === 'function') backupDialog.close();
+  else backupDialog.removeAttribute('open');
+});
+backupDialog.addEventListener('click', (event) => { if (event.target === backupDialog && typeof backupDialog.close === 'function') backupDialog.close(); });
+$('#backup-download').addEventListener('click', () => {
+  const blob = new Blob([JSON.stringify(createBackup(state), null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = `orbit-garden-backup-${new Date().toISOString().slice(0, 10)}.json`;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 60_000);
+  $('#backup-message').textContent = t('backupSaved');
+});
+$('#backup-restore').addEventListener('click', () => $('#backup-file').click());
+$('#backup-file').addEventListener('change', async (event) => {
+  const input = event.currentTarget;
+  const file = input.files?.[0];
+  if (!file) return;
+  try {
+    if (file.size > MAX_BACKUP_SIZE) { $('#backup-message').textContent = t('backupTooLarge'); return; }
+    const restored = parseBackup(await file.text());
+    if (!confirm(t('backupConfirm'))) return;
+    state = restored;
+    persist();
+    renderAll();
+    $('#backup-message').textContent = t('backupRestored');
+  } catch { $('#backup-message').textContent = t('backupInvalid'); }
+  finally { input.value = ''; }
+});
+
 window.addEventListener('storage', (event) => {
   if (event.key !== STORAGE_KEY || !event.newValue) return;
   try { state = normalizeState(JSON.parse(event.newValue), preferredLanguage); renderAll(); tick(); } catch { /* Keep the last good state. */ }
@@ -268,3 +334,8 @@ setInterval(() => {
 }, 250);
 renderAll();
 tick();
+
+// Offline support is optional; the app still works when a service worker is unavailable.
+if ('serviceWorker' in navigator && ['https:', 'http:'].includes(location.protocol)) {
+  navigator.serviceWorker.register('./sw.js').catch(() => {});
+}

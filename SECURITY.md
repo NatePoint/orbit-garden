@@ -8,4 +8,4 @@ This is a small portfolio project maintained on a best-effort basis. The presenc
 
 ## Privacy and limits
 
-Orbit Garden stores tasks and session data in the browser's local storage, which is not encrypted and can be read by anyone with access to that browser profile. Do not store sensitive information. There is no account, backend, or project analytics in the app. A static host may have its own access logs and privacy practices.
+Orbit Garden stores tasks and session data in the browser's local storage, which is not encrypted and can be read by anyone with access to that browser profile. Exported backup files are also plain text. Do not store sensitive information, and keep backups somewhere private. There is no account, backend, or project analytics in the app. A static host may have its own access logs and privacy practices.
