@@ -1,0 +1,13 @@
+{
+  "name": "orbit-garden",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A quieter way to focus, one orbit at a time.",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node scripts/server.mjs",
+    "test": "node --test",
+    "check": "node --check src/core.js && node --check src/i18n.js && node --check src/app.js && node --check scripts/server.mjs"
+  }
+}

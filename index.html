@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0b17">
+  <meta name="description" content="Orbit Garden is a private, beautiful focus timer and tiny galaxy for your everyday progress. No accounts, no tracking, just you.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Orbit Garden — make space for what matters">
+  <meta property="og:description" content="A quieter way to focus, one orbit at a time.">
+  <meta property="og:image" content="https://natepoint.github.io/orbit-garden/assets/orbit-garden.webp">
+  <meta property="og:url" content="https://natepoint.github.io/orbit-garden/">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Orbit Garden — Make space for what matters</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="src/app.js"></script>
+</head>
+<body id="top">
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Orbit Garden home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="7" fill="currentColor"/><ellipse cx="20" cy="20" rx="16" ry="7" transform="rotate(-32 20 20)" stroke="currentColor" stroke-width="1.3"/><circle cx="31.4" cy="12.7" r="2" fill="#b8e9d8"/></svg>
+        </span>
+        <span class="brand-copy"><strong>ORBIT GARDEN<span class="brand-dot">.</span></strong><small>YOUR SPACE TO FOCUS</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-current" href="#focus" data-i18n="navFocus">Focus room</a>
+        <a href="#tasks" data-i18n="navTasks">Intentions</a>
+        <a href="#insights" data-i18n="navInsights">Your progress</a>
+      </nav>
+      <div class="top-actions">
+        <span class="private-indicator"><span></span><span data-i18n="private">JUST FOR YOU</span></span>
+        <span class="top-divider" aria-hidden="true"></span>
+        <button class="language-button" id="language-button" type="button" aria-label="Switch to Russian" title="Switch to Russian">RU</button>
+      </div>
+    </header>
+
+    <p id="storage-warning" class="storage-warning" data-i18n="storageWarning" hidden>Your browser could not save locally. Your progress may not persist.</p>
+    <main>
+      <section class="intro" aria-labelledby="page-heading">
+        <div class="intro-copy">
+          <p class="eyebrow intro-eyebrow"><span class="tiny-star">✦</span> <span data-i18n="heroEyebrow">A LITTLE SPACE TO DO BIG THINGS</span></p>
+          <h1 id="page-heading"><span data-i18n="heroTitleA">Make space for</span> <em data-i18n="heroTitleB">what matters.</em></h1>
+          <p class="intro-subtitle" data-i18n="heroSubtitle">A quieter way to get things done, one orbit at a time.</p>
+        </div>
+        <div class="date-note"><span class="date-star" aria-hidden="true">✳</span><div><span id="current-date">TODAY</span><small data-i18n="today">TODAY IS A GOOD DAY TO BEGIN</small></div></div>
+      </section>
+
+      <div class="top-grid">
+        <section class="focus-panel panel" id="focus" aria-labelledby="focus-heading">
+          <div class="focus-background" aria-hidden="true"></div>
+          <div class="focus-content">
+            <div class="panel-topline">
+              <h2 class="panel-kicker" id="focus-heading"><span class="sparkle">✦</span><span data-i18n="focusLabel">YOUR FOCUS SPACE</span></h2>
+              <span class="status-pill"><span class="status-dot"></span><span id="timer-status">READY WHEN YOU ARE</span></span>
+            </div>
+            <div class="timer-layout">
+              <div class="mode-switch" role="group" aria-label="Timer mode">
+                <button type="button" class="mode-button active" data-mode="focus" aria-pressed="true"><span aria-hidden="true">✦</span> <span data-i18n="focus">Focus</span></button>
+                <button type="button" class="mode-button" data-mode="break" aria-pressed="false"><span aria-hidden="true">☾</span> <span data-i18n="rest">Break</span></button>
+              </div>
+              <div id="timer-display" class="timer-display" role="timer" aria-live="off">25:00</div>
+              <div class="timer-progress" aria-hidden="true"><span id="timer-progress-fill"></span></div>
+              <p class="timer-hint" id="timer-hint">A little time for the things that matter.</p>
+              <div class="timer-actions">
+                <button class="primary-button" id="start-button" type="button"><span id="start-icon" aria-hidden="true">▶</span><span id="start-text">Begin focus</span></button>
+                <button class="icon-button reset-button" id="reset-button" type="button" aria-label="Reset timer" title="Reset timer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2.1 5.4M4 5v6h6"/></svg></button>
+              </div>
+              <div class="duration-control">
+                <span class="duration-label" data-i18n="length">SESSION LENGTH</span>
+                <div class="duration-presets" id="duration-presets" aria-label="Session length presets"></div>
+                <label class="custom-duration"><span class="sr-only" data-i18n="length">SESSION LENGTH</span><input id="duration-input" type="number" min="1" max="120" step="1" value="25" inputmode="numeric"><span data-i18n="minutes">min</span></label>
+              </div>
+            </div>
+            <div class="focus-footer"><span><span class="sparkle">✦</span> <span data-i18n="timerFoot">MAKE TIME FOR A LITTLE MAGIC</span></span><span data-i18n="timerIndex">ONE MOMENT AT A TIME</span></div>
+          </div>
+        </section>
+
+        <section class="tasks-panel panel" id="tasks" aria-labelledby="tasks-heading">
+          <div class="section-top"><span class="section-number">02 /</span><span class="section-label" data-i18n="taskEyebrow">A LITTLE CLARITY</span><span class="section-symbol" aria-hidden="true">✳</span></div>
+          <div class="section-title-row"><h2 id="tasks-heading" data-i18n="tasksTitle">Today’s intentions</h2><span class="count-badge" id="task-count">0</span></div>
+          <p class="section-description" data-i18n="tasksDescription">Small steps make space for big things.</p>
+          <form class="task-form" id="task-form">
+            <input id="task-input" type="text" maxlength="120" autocomplete="off" placeholder="What’s on your mind?" aria-label="What’s on your mind?" data-i18n-placeholder="taskPlaceholder" data-i18n-aria="taskPlaceholder">
+            <button type="submit" aria-label="Add intention" data-i18n-aria="addTask"><span aria-hidden="true">+</span></button>
+          </form>
+          <ul class="task-list" id="task-list" aria-label="Intentions"></ul>
+          <div class="empty-tasks" id="empty-tasks"><span class="empty-orbit" aria-hidden="true">✧</span><strong data-i18n="noTasksTitle">Start with one small thing</strong><span data-i18n="noTasksText">Give your thoughts a place to land.</span></div>
+          <div class="tasks-footer"><span id="task-summary">0 OF 0 COMPLETE</span><button id="clear-done" type="button" data-i18n="clearDone" disabled>Clear completed</button></div>
+        </section>
+      </div>
+
+      <div class="bottom-grid">
+        <section class="insights-panel panel" id="insights" aria-labelledby="insights-heading">
+          <div class="insights-heading">
+            <div><div class="section-top"><span class="section-number">03 /</span><span class="section-label" data-i18n="progressEyebrow">SLOW PROGRESS IS STILL PROGRESS</span></div><h2 id="insights-heading" data-i18n="progressTitle">Look how far you’ve come.</h2><p class="section-description" data-i18n="progressDescription">Every focused moment counts.</p></div>
+            <span class="insights-symbol" aria-hidden="true">✺</span>
+          </div>
+          <div class="insights-body">
+            <div class="metrics">
+              <div class="metric"><span class="metric-value"><span id="metric-today">0</span><small data-i18n="minutes">min</small></span><span class="metric-label" data-i18n="todayFocus">FOCUS TODAY</span></div>
+              <div class="metric"><span class="metric-value" id="metric-sessions">0</span><span class="metric-label" data-i18n="completedSessions">TOTAL SESSIONS</span></div>
+              <div class="metric"><span class="metric-value"><span id="metric-streak">0</span><small data-i18n="days">days</small></span><span class="metric-label" data-i18n="currentStreak">DAY STREAK</span></div>
+            </div>
+            <div class="chart"><div class="chart-header"><span data-i18n="lastSeven">THE LAST 7 DAYS</span><span class="chart-key"><i></i> <span data-i18n="focus">Focus</span></span></div><div class="chart-bars" id="chart-bars" aria-label="Focus sessions during the last seven days"></div></div>
+          </div>
+        </section>
+
+        <section class="galaxy-panel panel" aria-labelledby="galaxy-heading">
+          <div class="section-top"><span class="section-number">04 /</span><span class="section-label" data-i18n="gardenEyebrow">A UNIVERSE OF YOUR OWN</span><span class="section-symbol" aria-hidden="true">✷</span></div>
+          <h2 id="galaxy-heading" data-i18n="gardenTitle">Your little galaxy</h2>
+          <p class="section-description" data-i18n="gardenDescription">One completed focus session, one new star.</p>
+          <div class="galaxy-map" aria-hidden="true"><div class="galaxy-ring ring-one"></div><div class="galaxy-ring ring-two"></div><div class="galaxy-planet"></div><div id="galaxy-stars"></div></div>
+          <div class="galaxy-footer"><strong id="stars-count">0 STARS GROWN</strong><span data-i18n="starsHint">Up to 32 stars shown</span></div>
+        </section>
+      </div>
+    </main>
+    <footer class="site-footer"><span class="footer-brand">✦ &nbsp; ORBIT GARDEN <span>—</span> <span data-i18n="footerLine">A LITTLE SPACE TO DO BIG THINGS</span></span><span class="footer-right"><span data-i18n="footerPrivacy">NO ACCOUNTS. NO TRACKING. JUST YOU.</span><a href="https://github.com/NatePoint/orbit-garden" target="_blank" rel="noopener noreferrer" data-i18n="source">SOURCE CODE</a><span>V1.0</span></span></footer>
+  </div>
+  <div class="sr-only" id="announcement" role="status" aria-live="polite"></div>
+</body>
+</html>
